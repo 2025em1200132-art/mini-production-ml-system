@@ -22,7 +22,7 @@ checks.
 ```
 README.md            this file
 requirements.txt     pinned dependencies (Python 3.13)
-data/                put the Kaggle CSV here (not committed, see data/README.md)
+data/                Kaggle CSV goes here (not committed; scripts/fetch_data.py)
 artifacts/           model.joblib, baseline.joblib, metadata.json, reference_profile.json
 src/
   config.py          paths, column names, tuned settings, cost assumptions
@@ -40,6 +40,7 @@ monitoring/
   drift.py           PSI + KS drift checks against the training reference profile
 scripts/
   robustness_check.py  edge-case and malformed-payload table, fallback check
+  fetch_data.py        downloads the Kaggle CSV into data/
   make_fake_data.py    small fake CSV with the same columns (used by the tests)
 tests/               25 pytest tests (schemas, leakage, inference integrity, fallback, drift)
 reports/             JSON outputs of every step + figures used in the PDF report
@@ -56,17 +57,18 @@ python -m pytest -q          # runs on fake data, no download needed
 
 ## Reproduce everything
 
-Download the CSV into `data/` first (see `data/README.md`). Then:
+The trained artifacts are committed, so the API, the tests and the robustness check run without
+the dataset. To retrain and reproduce every number:
 
 ```bash
+pip install kagglehub
+python scripts/fetch_data.py         # downloads the Kaggle CSV into data/
 python -m src.data_pipeline          # splits + reports/leakage_audit.json         (~20 s)
 python -m src.train                  # artifacts/ + validation metrics, thresholds  (~25 s)
 python -m src.evaluate               # reports/test_metrics.json, figures            (~30 s)
 python scripts/robustness_check.py   # reports/robustness.json
 python -m monitoring.drift --simulate  # reports/drift_demo.json
 ```
-
-The trained artifacts are committed, so the API can be started without retraining.
 
 ## Run the API
 
