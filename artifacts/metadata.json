@@ -1,0 +1,127 @@
+{
+  "model_version": "1.0.0",
+  "model": "HistGradientBoostingClassifier on log_amount, log_unit_price, account_age_days, is_new_account",
+  "hyperparameters": {
+    "learning_rate": 0.065,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 50,
+    "l2_regularization": 10.0,
+    "max_iter": 200,
+    "max_depth": 10
+  },
+  "trained_at_utc": "2026-11-28T22:08:14Z",
+  "training_rows": 883770,
+  "training_fraud_rate": 0.05013,
+  "data_file_sha256_16": "c29a5a1f801bf9e6",
+  "input_columns": [
+    "transaction_id",
+    "amount",
+    "quantity",
+    "customer_age",
+    "account_age_days",
+    "payment_method",
+    "product_category",
+    "device",
+    "transaction_date",
+    "shipping_address",
+    "billing_address"
+  ],
+  "features": [
+    "log_amount",
+    "log_unit_price",
+    "account_age_days",
+    "is_new_account"
+  ],
+  "category_levels": {
+    "payment_method": [
+      "bank transfer",
+      "credit card",
+      "debit card",
+      "paypal"
+    ],
+    "product_category": [
+      "clothing",
+      "electronics",
+      "health & beauty",
+      "home & garden",
+      "toys & games"
+    ],
+    "device": [
+      "desktop",
+      "mobile",
+      "tablet"
+    ]
+  },
+  "training_ranges": {
+    "amount": [
+      10.0,
+      12701.75
+    ],
+    "quantity": [
+      1.0,
+      5.0
+    ],
+    "customer_age": [
+      1.0,
+      80.0
+    ],
+    "account_age_days": [
+      1.0,
+      365.0
+    ]
+  },
+  "thresholds": {
+    "cost_optimal": 0.024988,
+    "best_f1": 0.164088,
+    "top_5_percent": 0.18439,
+    "default_rule": "cost_optimal",
+    "review_cost_assumed": 5.0
+  },
+  "cost_model_validation": {
+    "review_cost": 5.0,
+    "cost_review_nothing": 8085957,
+    "cost_review_everything": 1472955,
+    "cost_at_optimum": 1004337,
+    "flagged_at_optimum": 125521,
+    "saving_vs_no_review_percent": 87.6
+  },
+  "validation_metrics": {
+    "dummy_prior": {
+      "average_precision": 0.0505,
+      "roc_auc": 0.5027,
+      "precision_top5pct": 0.0494,
+      "recall_top5pct": 0.0492
+    },
+    "baseline_logreg_raw": {
+      "average_precision": 0.2855,
+      "roc_auc": 0.7382,
+      "precision_top5pct": 0.2797,
+      "recall_top5pct": 0.2789
+    },
+    "final_hgb_selected": {
+      "average_precision": 0.3383,
+      "roc_auc": 0.7706,
+      "precision_top5pct": 0.3398,
+      "recall_top5pct": 0.3389
+    }
+  },
+  "fit_seconds": {
+    "dummy_prior": 0.1,
+    "baseline_logreg_raw": 3.7,
+    "final_hgb_selected": 5.8
+  },
+  "fallback_rates": {
+    "big=0,new=0": 0.0268,
+    "big=0,new=1": 0.1949,
+    "big=1,new=0": 0.426,
+    "big=1,new=1": 0.8654,
+    "prior": 0.0501
+  },
+  "versions": {
+    "python": "3.13.18",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3",
+    "joblib": "1.6.0"
+  }
+}

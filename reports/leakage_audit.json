@@ -1,0 +1,34 @@
+{
+  "rows": {
+    "all": 1472952,
+    "train": 883770,
+    "validation": 294591,
+    "test": 294591
+  },
+  "fraud_rate_percent": {
+    "train": 5.013,
+    "validation": 5.013,
+    "test": 5.013
+  },
+  "duplicate_transaction_ids": 0,
+  "transaction_id_overlap_between_splits": 0,
+  "customer_overlap_between_splits": 0,
+  "hour_artefact": {
+    "train_rows_with_mismatch": 17122,
+    "fraud_rate_when_mismatch_percent": 100.0,
+    "fraud_rate_otherwise_percent": 3.14,
+    "decision": "transaction_hour and hour_mismatch are excluded from every model input"
+  },
+  "excluded_columns": {
+    "transaction_id": "unique per row, identifier only",
+    "customer_id": "unique per row, identifier only",
+    "ip_address": "identifier, about one value per row",
+    "customer_location": "about 99,000 distinct values, no stable signal",
+    "transaction_hour": "generation artefact: disagrees with the hour in transaction_date only for fraud rows"
+  },
+  "fit_scope": "imputation medians, category levels and value ranges are learned by FeatureBuilder.fit() on the training split only",
+  "date_range": [
+    "2024-01-01 00:00:00",
+    "2024-04-03 08:13:56"
+  ]
+}

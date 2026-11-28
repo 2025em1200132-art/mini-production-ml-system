@@ -1,0 +1,227 @@
+[
+  {
+    "case": "valid ordinary transaction",
+    "status": 200,
+    "response": {
+      "fraud_probability": 0.025973,
+      "flag": true,
+      "source": "model",
+      "warnings": []
+    }
+  },
+  {
+    "case": "valid high-risk (amount 1500, account 5 days)",
+    "status": 200,
+    "response": {
+      "fraud_probability": 0.892124,
+      "flag": true,
+      "source": "model",
+      "warnings": []
+    }
+  },
+  {
+    "case": "missing optional fields (account age, age, categories, date)",
+    "status": 200,
+    "response": {
+      "fraud_probability": 0.025973,
+      "flag": true,
+      "source": "model",
+      "warnings": [
+        "payment_method missing",
+        "product_category missing",
+        "device missing",
+        "account_age_days missing",
+        "customer_age missing"
+      ]
+    }
+  },
+  {
+    "case": "unseen category values",
+    "status": 200,
+    "response": {
+      "fraud_probability": 0.025973,
+      "flag": true,
+      "source": "model",
+      "warnings": [
+        "payment_method 'crypto wallet' not seen in training",
+        "device 'smart tv' not seen in training"
+      ]
+    }
+  },
+  {
+    "case": "extreme amount (900,000)",
+    "status": 200,
+    "response": {
+      "fraud_probability": 0.952228,
+      "flag": true,
+      "source": "model",
+      "warnings": [
+        "amount 900000 above training range (max 12701.8)"
+      ]
+    }
+  },
+  {
+    "case": "impossible customer age (-4)",
+    "status": 200,
+    "response": {
+      "fraud_probability": 0.025973,
+      "flag": true,
+      "source": "model",
+      "warnings": [
+        "customer_age -4 below training range (min 1)"
+      ]
+    }
+  },
+  {
+    "case": "amount as numeric string '180.5'",
+    "status": 200,
+    "response": {
+      "fraud_probability": 0.025973,
+      "flag": true,
+      "source": "model",
+      "warnings": []
+    }
+  },
+  {
+    "case": "negative amount",
+    "status": 422,
+    "response": {
+      "error": "validation failed",
+      "detail": [
+        "amount: Input should be greater than 0"
+      ]
+    }
+  },
+  {
+    "case": "zero quantity",
+    "status": 422,
+    "response": {
+      "error": "validation failed",
+      "detail": [
+        "quantity: Input should be greater than or equal to 1"
+      ]
+    }
+  },
+  {
+    "case": "amount over the 1,000,000 cap",
+    "status": 422,
+    "response": {
+      "error": "validation failed",
+      "detail": [
+        "amount: Input should be less than or equal to 1000000"
+      ]
+    }
+  },
+  {
+    "case": "amount is text 'abc'",
+    "status": 422,
+    "response": {
+      "error": "validation failed",
+      "detail": [
+        "amount: Input should be a valid number, unable to parse string as a number"
+      ]
+    }
+  },
+  {
+    "case": "missing required field amount",
+    "status": 422,
+    "response": {
+      "error": "validation failed",
+      "detail": [
+        "amount: Field required"
+      ]
+    }
+  },
+  {
+    "case": "unknown extra field",
+    "status": 422,
+    "response": {
+      "error": "validation failed",
+      "detail": [
+        "promo_code: Extra inputs are not permitted"
+      ]
+    }
+  },
+  {
+    "case": "bad date string",
+    "status": 422,
+    "response": {
+      "error": "validation failed",
+      "detail": [
+        "transaction_date: Input should be a valid datetime or date, invalid character in year"
+      ]
+    }
+  },
+  {
+    "case": "empty batch",
+    "status": 422,
+    "response": {
+      "error": "validation failed",
+      "detail": [
+        "transactions: List should have at least 1 item after validation, not 0"
+      ]
+    }
+  },
+  {
+    "case": "batch of 1001",
+    "status": 422,
+    "response": {
+      "error": "validation failed",
+      "detail": [
+        "transactions: List should have at most 1000 items after validation, not 1001"
+      ]
+    }
+  },
+  {
+    "case": "JSON list instead of object",
+    "status": 422,
+    "response": {
+      "error": "body must be a transaction object or {'transactions': [...]}",
+      "detail": null
+    }
+  },
+  {
+    "case": "body is not valid JSON",
+    "status": 400,
+    "response": {
+      "error": "request body is not valid JSON",
+      "detail": null
+    }
+  },
+  {
+    "case": "wrong content type",
+    "status": 415,
+    "response": {
+      "error": "Content-Type must be application/json",
+      "detail": null
+    }
+  },
+  {
+    "case": "FALLBACK (model file corrupted): valid ordinary transaction",
+    "status": 200,
+    "response": {
+      "fraud_probability": 0.0268,
+      "flag": true,
+      "source": "fallback",
+      "warnings": []
+    }
+  },
+  {
+    "case": "FALLBACK (model file corrupted): valid high-risk (amount 1500, account 5 days)",
+    "status": 200,
+    "response": {
+      "fraud_probability": 0.8654,
+      "flag": true,
+      "source": "fallback",
+      "warnings": []
+    }
+  },
+  {
+    "case": "FALLBACK /health",
+    "status": 200,
+    "response": {
+      "status": "degraded",
+      "model_loaded": false
+    }
+  }
+]

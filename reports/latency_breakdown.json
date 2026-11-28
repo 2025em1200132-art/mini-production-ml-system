@@ -1,0 +1,22 @@
+{
+  "pydantic_validation": {
+    "p50_ms": 0.033,
+    "p95_ms": 0.048
+  },
+  "dataframe_build": {
+    "p50_ms": 0.542,
+    "p95_ms": 0.726
+  },
+  "warning_checks": {
+    "p50_ms": 0.976,
+    "p95_ms": 1.376
+  },
+  "model_pipeline_predict_proba": {
+    "p50_ms": 4.382,
+    "p95_ms": 6.048
+  },
+  "total_in_process": {
+    "p50_ms": 5.944,
+    "p95_ms": 8.079
+  }
+}

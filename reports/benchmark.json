@@ -1,0 +1,84 @@
+{
+  "http": [
+    {
+      "scenario": "HTTP, batch 1, concurrency 1",
+      "requests": 1000,
+      "records": 1000,
+      "errors": 0,
+      "p50_ms": 10.16,
+      "p95_ms": 31.97,
+      "p99_ms": 40.28,
+      "mean_ms": 16.3,
+      "max_ms": 46.39,
+      "requests_per_s": 61.3,
+      "records_per_s": 61.3
+    },
+    {
+      "scenario": "HTTP, batch 1, concurrency 4",
+      "requests": 1000,
+      "records": 1000,
+      "errors": 0,
+      "p50_ms": 39.66,
+      "p95_ms": 54.34,
+      "p99_ms": 62.71,
+      "mean_ms": 40.4,
+      "max_ms": 90.24,
+      "requests_per_s": 98.9,
+      "records_per_s": 98.9
+    },
+    {
+      "scenario": "HTTP, batch 10, concurrency 1",
+      "requests": 300,
+      "records": 3000,
+      "errors": 0,
+      "p50_ms": 16.12,
+      "p95_ms": 32.15,
+      "p99_ms": 39.75,
+      "mean_ms": 18.35,
+      "max_ms": 44.91,
+      "requests_per_s": 54.5,
+      "records_per_s": 544.8
+    },
+    {
+      "scenario": "HTTP, batch 100, concurrency 1",
+      "requests": 200,
+      "records": 20000,
+      "errors": 0,
+      "p50_ms": 27.31,
+      "p95_ms": 36.04,
+      "p99_ms": 38.76,
+      "mean_ms": 22.03,
+      "max_ms": 44.03,
+      "requests_per_s": 45.4,
+      "records_per_s": 4536.4
+    }
+  ],
+  "offline": [
+    {
+      "batch_rows": 1,
+      "median_ms": 4.22,
+      "records_per_s": 237
+    },
+    {
+      "batch_rows": 100,
+      "median_ms": 4.57,
+      "records_per_s": 21891
+    },
+    {
+      "batch_rows": 1000,
+      "median_ms": 7.55,
+      "records_per_s": 132453
+    },
+    {
+      "batch_rows": 10000,
+      "median_ms": 36.47,
+      "records_per_s": 274233
+    },
+    {
+      "batch_rows": 100000,
+      "median_ms": 300.54,
+      "records_per_s": 332731
+    }
+  ],
+  "machine_note": "2 vCPU Intel Xeon @ 2.10GHz, Linux, Python 3.13, Flask built-in threaded server, client and server on the same machine"
+}

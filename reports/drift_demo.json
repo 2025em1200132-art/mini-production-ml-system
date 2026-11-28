@@ -1,0 +1,198 @@
+{
+  "test_split_as_is": [
+    {
+      "feature": "amount",
+      "type": "numeric",
+      "psi": 0.0,
+      "ks_stat": 0.0052,
+      "ks_pvalue": 0.681,
+      "ref_mean": 227.0057,
+      "new_mean": 226.4519,
+      "missing_rate": 0.0,
+      "status": "OK",
+      "unseen_levels": NaN
+    },
+    {
+      "feature": "quantity",
+      "type": "numeric",
+      "psi": 0.0,
+      "ks_stat": 0.0022,
+      "ks_pvalue": 1.0,
+      "ref_mean": 2.999,
+      "new_mean": 3.0025,
+      "missing_rate": 0.0,
+      "status": "OK",
+      "unseen_levels": NaN
+    },
+    {
+      "feature": "customer_age",
+      "type": "numeric",
+      "psi": 0.0,
+      "ks_stat": 0.0127,
+      "ks_pvalue": 0.00492,
+      "ref_mean": 34.5362,
+      "new_mean": 34.5166,
+      "missing_rate": 0.0003,
+      "status": "OK",
+      "unseen_levels": NaN
+    },
+    {
+      "feature": "account_age_days",
+      "type": "numeric",
+      "psi": 0.0,
+      "ks_stat": 0.0046,
+      "ks_pvalue": 0.83,
+      "ref_mean": 179.6208,
+      "new_mean": 179.6382,
+      "missing_rate": 0.0,
+      "status": "OK",
+      "unseen_levels": NaN
+    },
+    {
+      "feature": "model_score",
+      "type": "numeric",
+      "psi": 0.0001,
+      "ks_stat": 0.0048,
+      "ks_pvalue": 0.785,
+      "ref_mean": 0.0502,
+      "new_mean": 0.0502,
+      "missing_rate": 0.0,
+      "status": "OK",
+      "unseen_levels": NaN
+    },
+    {
+      "feature": "payment_method",
+      "type": "categorical",
+      "psi": 0.0,
+      "ks_stat": NaN,
+      "ks_pvalue": NaN,
+      "ref_mean": NaN,
+      "new_mean": NaN,
+      "missing_rate": 0.0,
+      "status": "OK",
+      "unseen_levels": ""
+    },
+    {
+      "feature": "product_category",
+      "type": "categorical",
+      "psi": 0.0,
+      "ks_stat": NaN,
+      "ks_pvalue": NaN,
+      "ref_mean": NaN,
+      "new_mean": NaN,
+      "missing_rate": 0.0,
+      "status": "OK",
+      "unseen_levels": ""
+    },
+    {
+      "feature": "device",
+      "type": "categorical",
+      "psi": 0.0,
+      "ks_stat": NaN,
+      "ks_pvalue": NaN,
+      "ref_mean": NaN,
+      "new_mean": NaN,
+      "missing_rate": 0.0,
+      "status": "OK",
+      "unseen_levels": ""
+    }
+  ],
+  "test_split_with_injected_drift": [
+    {
+      "feature": "amount",
+      "type": "numeric",
+      "psi": 0.0635,
+      "ks_stat": 0.1051,
+      "ks_pvalue": 1.4e-180,
+      "ref_mean": 227.0057,
+      "new_mean": 294.3875,
+      "missing_rate": 0.0,
+      "status": "ALERT",
+      "unseen_levels": NaN
+    },
+    {
+      "feature": "quantity",
+      "type": "numeric",
+      "psi": 0.0,
+      "ks_stat": 0.0022,
+      "ks_pvalue": 1.0,
+      "ref_mean": 2.999,
+      "new_mean": 3.0025,
+      "missing_rate": 0.0,
+      "status": "OK",
+      "unseen_levels": NaN
+    },
+    {
+      "feature": "customer_age",
+      "type": "numeric",
+      "psi": 0.0,
+      "ks_stat": 0.0127,
+      "ks_pvalue": 0.00492,
+      "ref_mean": 34.5362,
+      "new_mean": 34.5166,
+      "missing_rate": 0.0003,
+      "status": "OK",
+      "unseen_levels": NaN
+    },
+    {
+      "feature": "account_age_days",
+      "type": "numeric",
+      "psi": 0.3288,
+      "ks_stat": 0.2261,
+      "ks_pvalue": 0.0,
+      "ref_mean": 179.6208,
+      "new_mean": 138.6121,
+      "missing_rate": 0.0,
+      "status": "ALERT",
+      "unseen_levels": NaN
+    },
+    {
+      "feature": "model_score",
+      "type": "numeric",
+      "psi": 0.3695,
+      "ks_stat": 0.2527,
+      "ks_pvalue": 0.0,
+      "ref_mean": 0.0502,
+      "new_mean": 0.101,
+      "missing_rate": 0.0,
+      "status": "ALERT",
+      "unseen_levels": NaN
+    },
+    {
+      "feature": "payment_method",
+      "type": "categorical",
+      "psi": 1.1187,
+      "ks_stat": NaN,
+      "ks_pvalue": NaN,
+      "ref_mean": NaN,
+      "new_mean": NaN,
+      "missing_rate": 0.0,
+      "status": "ALERT",
+      "unseen_levels": "crypto wallet"
+    },
+    {
+      "feature": "product_category",
+      "type": "categorical",
+      "psi": 0.0,
+      "ks_stat": NaN,
+      "ks_pvalue": NaN,
+      "ref_mean": NaN,
+      "new_mean": NaN,
+      "missing_rate": 0.0,
+      "status": "OK",
+      "unseen_levels": ""
+    },
+    {
+      "feature": "device",
+      "type": "categorical",
+      "psi": 0.0,
+      "ks_stat": NaN,
+      "ks_pvalue": NaN,
+      "ref_mean": NaN,
+      "new_mean": NaN,
+      "missing_rate": 0.0,
+      "status": "OK",
+      "unseen_levels": ""
+    }
+  ]
+}
