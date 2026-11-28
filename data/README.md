@@ -1,13 +1,17 @@
-Put `Fraudulent_E-Commerce_Transaction_Data.csv` here (the large file, 1,472,952 rows).
+The dataset is not committed (393 MB, over GitHub's 100 MB file limit). Fetch it with:
 
-Source: https://www.kaggle.com/datasets/shriyashjagtap/fraudulent-e-commerce-transactions
-
-With a Kaggle account you can also fetch it in Python:
-
-```python
-import kagglehub, shutil, pathlib
-path = pathlib.Path(kagglehub.dataset_download("shriyashjagtap/fraudulent-e-commerce-transactions"))
-shutil.copy(path / "Fraudulent_E-Commerce_Transaction_Data.csv", "data/")
+```bash
+pip install kagglehub
+python scripts/fetch_data.py
 ```
 
-`python -m src.data_pipeline` writes the train / validation / test splits to `data/processed/`.
+This downloads the Kaggle dataset and copies the large file
+`Fraudulent_E-Commerce_Transaction_Data.csv` (1,472,952 rows) into this folder.
+
+Manual alternative: download the zip from
+https://www.kaggle.com/datasets/shriyashjagtap/fraudulent-e-commerce-transactions
+and unzip the large CSV (not the one ending in `_2`) into this folder.
+
+Then `python -m src.data_pipeline` writes the train / validation / test splits to `data/processed/`.
+
+The API (`python -m serving.app`), the tests and `scripts/robustness_check.py` do not need the data.
